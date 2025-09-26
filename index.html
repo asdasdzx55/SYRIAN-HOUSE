@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنزل السوري - سوبرماركت سوري في القاهرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="progress"></div>
+    <div class="header">
+        <div class="logo">المنزل السوري</div>
+        <div class="contact-info">
+            <a href="https://wa.me/201067168474" class="whatsapp-btn">طلب عبر واتساب</a>
+            <a href="https://web.facebook.com/ALMNZEL.ALSOURY?locale=ar_AR" class="fb-btn" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+            <div>01110019808</div>
+        </div>
+    </div>
+
+    <div class="nav">
+        <a href="#home">الصفحة الرئيسية</a>
+        <a href="#products">منتجاتنا</a>
+        <a href="#story">قصتنا</a>
+        <a href="#order">اطلب الآن</a>
+        <a href="#" id="openComplaints">الشكاوى والمقترحات</a>
+    </div>
+
+    <section id="home" class="section">
+        <div class="hero">
+            <div class="hero-overlay"></div>
+            <h1>نكهات سورية أصيلة في قلب القاهرة</h1>
+        </div>
+        <h2>مرحباً بكم في المنزل السوري</h2>
+        <p class="text-reveal">سوبرماركت يقدم أفضل المنتجات السورية الأصيلة لمحبي الطعم والنكهة في مصر. نختار بعناية كل منتج لضمان الجودة والأصالة التي تتميز بها المأكولات السورية.</p>
+    </section>
+
+    <section id="products" class="section">
+        <h2>منتجاتنا</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('cheese.png')"></div>
+                <div class="product-category">أجبان وألبان</div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('pickles.png')"></div>
+                <div class="product-category">مخللات وزيتون</div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('spices.png')"></div>
+                <div class="product-category">بهارات ومكسرات</div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('sweets.png')"></div>
+                <div class="product-category">حلويات سورية</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="story" class="section">
+        <h2>من دمشق إلى القاهرة: رحلة طعم وأمل</h2>
+        <p class="text-reveal">تأسس المنزل السوري عام 2012 كملاذ لعائلة سورية هربت من الحرب. بدأنا بمنتجات منزلية بسيطة، وتحول شغفنا بالأطعمة السورية الأصيلة إلى مشروع ننقل من خلاله نكهات بلادنا إلى مصر. كل منتج نقدمه يحمل قصة صمود وتاريخ عريق.</p>
+    </section>
+
+    <section id="order" class="section">
+        <h2>اطلب الآن</h2>
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="fullName">الاسم الكامل</label>
+                <input type="text" id="fullName" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">رقم الهاتف</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="address">العنوان التفصيلي</label>
+                <input type="text" id="address" required>
+            </div>
+            <div class="form-group">
+                <label for="orderDetails">قائمة طلباتك (مثال: 2 كيلو جبنة حلوم - 3 علب سوريل - 1 كيلو زيتون)</label>
+                <textarea id="orderDetails" rows="5" required></textarea>
+            </div>
+            <button type="button" class="gold-btn" onclick="sendOrder()">إرسال الطلب</button>
+        </form>
+    </section>
+
+    <section id="complaints" class="section hidden" aria-hidden="true">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h2 style="margin:0;">الشكاوى والمقترحات</h2>
+            <button type="button" class="close-btn" onclick="closeComplaints()">إغلاق</button>
+        </div>
+        <form id="complaintForm">
+            <div class="form-group">
+                <label for="compName">الاسم</label>
+                <input type="text" id="compName" required>
+            </div>
+            <div class="form-group">
+                <label for="compPhone">الهاتف</label>
+                <input type="tel" id="compPhone" required>
+            </div>
+            <div class="form-group">
+                <label for="messageType">نوع الرسالة</label>
+                <select id="messageType" required>
+                    <option value="complaint">شكوى</option>
+                    <option value="suggestion">اقتراح</option>
+                    <option value="inquiry">استفسار</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="compMessage">نص الرسالة</label>
+                <textarea id="compMessage" rows="5" required></textarea>
+            </div>
+            <button type="button" class="gold-btn" onclick="sendComplaint()">إرسال</button>
+        </form>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>اتصل بنا</h2>
+        <div class="contact-info">
+            <div>واتساب الطلبات: <a href="https://wa.me/201067168474">+20 10 67168474</a></div>
+            <div>هاتف المتجر: <a href="tel:01110019808">01110019808</a></div>
+            <div>العنوان: 14 عباس العقاد، عماد الدين كامل، القاهرة</div>
+            <div>صفحتنا على فيسبوك: <a href="https://web.facebook.com/ALMNZEL.ALSOURY?locale=ar_AR" target="_blank" rel="noopener">ALMNZEL.ALSOURY</a></div>
+            <div class="working-hours">ساعات العمل: 9:00 صباحاً - 12:00 منتصف الليل (يومياً)</div>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1583.838082954045!2d31.334473053328672!3d30.06601070570034!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583e6a4d49ed31%3A0x4c9d680c1fb861d3!2z2LPZiNix2YrYp9mGINmH2KfZiNiz!5e1!3m2!1sar!2sus!4v1758898481759!5m2!1sar!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <div class="footer">
+        <div> 2023 المنزل السوري - جميع الحقوق محفوظة</div>
+        <div>تصميم وتطوير لخدمة العملاء</div>
+    </div>
+    <a class="fab-whatsapp" href="https://wa.me/201067168474" aria-label="طلب عبر واتساب">واتساب</a>
+    <script src="script.js"></script>
+</body>
+</html>
